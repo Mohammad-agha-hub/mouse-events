@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>pointer events</title>
+  <style>
+    body { font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #0f0f0f; color: #fff; padding: 20px; }
+    h2 { color: #aaa; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+    p { color: #555; font-size: 12px; margin-bottom: 40px; text-align: center; }
+    #pad { width: 300px; height: 300px; background: #111; border: 2px solid #222; position: relative; overflow: hidden; touch-action: none; }
+    .dot { position: absolute; width: 20px; height: 20px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; transition: width 0.1s, height 0.1s; }
+    #info { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; width: 300px; }
+    .stat { background: #1a1a1a; border: 1px solid #2a2a2a; padding: 12px; text-align: center; }
+    .stat-label { font-size: 10px; color: #555; letter-spacing: 2px; margin-bottom: 6px; }
+    .stat-value { font-size: 18px; font-weight: bold; }
+    #log { margin-top: 20px; font-size: 12px; color: #aaa; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <h2>pointer events</h2>
+  <p>Click, touch, or use a stylus — works with all of them</p>
+
+  <div id="pad">
+    <!-- dots appear here -->
+  </div>
+
+  <div id="info">
+    <div class="stat">
+      <div class="stat-label">TYPE</div>
+      <div class="stat-value" id="type">—</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">FINGERS</div>
+      <div class="stat-value" id="fingers">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">STATE</div>
+      <div class="stat-value" id="state">UP</div>
+    </div>
+  </div>
+  <div id="log">Press inside the box above</div>
+
+  <script>
+    const pad = document.getElementById("pad");
+    const typeEl = document.getElementById("type");
+    const fingersEl = document.getElementById("fingers");
+    const stateEl = document.getElementById("state");
+    const log = document.getElementById("log");
+
+    const activeDots = {};
+    const colors = ["#f90","#0f0","#0af","#f0f","#f33"];
+    let colorIndex = 0;
+
+    pad.addEventListener("pointerdown", function(event) {
+      pad.setPointerCapture(event.pointerId);
+
+      const color = colors[colorIndex % colors.length];
+      colorIndex++;
+
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.background = color;
+      dot.style.left = event.offsetX + "px";
+      dot.style.top = event.offsetY + "px";
+      pad.appendChild(dot);
+      activeDots[event.pointerId] = dot;
+
+      typeEl.textContent = event.pointerType.toUpperCase();
+      stateEl.textContent = "DOWN";
+      stateEl.style.color = "#f90";
+      fingersEl.textContent = Object.keys(activeDots).length;
+      log.textContent = " pointerdown — type: " + event.pointerType + ", id: " + event.pointerId;
+    });
+
+    pad.addEventListener("pointermove", function(event) {
+      const dot = activeDots[event.pointerId];
+      if (dot) {
+        dot.style.left = event.offsetX + "px";
+        dot.style.top = event.offsetY + "px";
+      }
+    });
+
+    pad.addEventListener("pointerup", function(event) {
+      const dot = activeDots[event.pointerId];
+      if (dot) {
+        dot.style.width = "8px";
+        dot.style.height = "8px";
+        dot.style.opacity = "0.5";
+      }
+      delete activeDots[event.pointerId];
+      stateEl.textContent = "UP";
+      stateEl.style.color = "#0f0";
+      fingersEl.textContent = Object.keys(activeDots).length;
+      log.textContent = " pointerup — released pointer id: " + event.pointerId;
+    });
+  </script>
+</body>
+</html>

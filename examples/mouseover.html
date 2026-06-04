@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>mouseover / mouseout</title>
+  <style>
+    body { font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #0f0f0f; color: #fff; }
+    h2 { color: #aaa; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+    #menu { display: flex; flex-direction: column; gap: 4px; width: 260px; }
+    .item { padding: 14px 20px; background: #1a1a1a; border: 1px solid #2a2a2a; cursor: pointer; font-size: 15px; display: flex; justify-content: space-between; align-items: center; transition: background 0.15s, border-color 0.15s, padding-left 0.15s; }
+    .item:hover { background: #fff; color: #000; border-color: #fff; padding-left: 28px; }
+    .arrow { opacity: 0; transition: opacity 0.15s; }
+    .item:hover .arrow { opacity: 1; }
+    #log { margin-top: 30px; font-size: 13px; color: #aaa; min-height: 24px; }
+    #log span { color: #0f0; }
+  </style>
+</head>
+<body>
+  <h2>mouseover / mouseout</h2>
+  <div id="menu">
+    <div class="item">Home <span class="arrow">→</span></div>
+    <div class="item">About <span class="arrow">→</span></div>
+    <div class="item">Projects <span class="arrow">→</span></div>
+    <div class="item">Contact <span class="arrow">→</span></div>
+  </div>
+  <div id="log">Hover over a menu item</div>
+
+  <script>
+    const items = document.querySelectorAll(".item");
+    const log = document.getElementById("log");
+
+    items.forEach(function(item) {
+      item.addEventListener("mouseover", function() {
+        log.innerHTML = " <span>mouseover</span> fired on: " + item.childNodes[0].textContent.trim();
+      });
+
+      item.addEventListener("mouseout", function() {
+        log.innerHTML = " <span>mouseout</span> fired on: " + item.childNodes[0].textContent.trim();
+      });
+    });
+  </script>
+</body>
+</html>

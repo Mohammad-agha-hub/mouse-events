@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p id="coords">Move your mouse</p>
+
+<script>
+  document.addEventListener("mousemove", function(event) {
+    coords.textContent = "X: " + event.clientX + " Y: " + event.clientY;
+  });
+</script>
+</body>
+</html>

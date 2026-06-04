@@ -1,0 +1,17 @@
+<div id="box" style="width:200px; height:100px; background:lightcoral;">
+  Touch or click me
+</div>
+
+<script>
+  box.addEventListener("pointerdown", function() {
+    box.style.background = "red";
+  });
+
+  box.addEventListener("pointerup", function() {
+    box.style.background = "lightcoral";
+  });
+
+  box.addEventListener("pointermove", function(event) {
+    box.textContent = "X: " + event.clientX + " Y: " + event.clientY;
+  });
+</script>

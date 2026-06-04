@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>mouseenter / mouseleave</title>
+  <style>
+    body { font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #0f0f0f; color: #fff; padding: 40px; }
+    h2 { color: #aaa; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+    p { color: #555; font-size: 12px; margin-bottom: 40px; }
+    .row { display: flex; gap: 40px; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .label { font-size: 12px; color: #555; letter-spacing: 2px; }
+    .parent { width: 180px; height: 130px; border: 2px solid #333; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.2s; }
+    .parent.active { border-color: #0f0; }
+    .child { width: 80px; height: 50px; background: #222; border: 1px solid #444; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #777; }
+    .counter { font-size: 36px; font-weight: bold; min-width: 60px; text-align: center; }
+    .counter.over { color: #f90; }
+    .counter.enter { color: #0f0; }
+    #log { margin-top: 40px; font-size: 13px; color: #aaa; min-height: 48px; text-align: center; line-height: 2; }
+    .divider { width: 1px; background: #222; }
+  </style>
+</head>
+<body>
+  <h2>mouseenter vs mouseover</h2>
+  <p>Move your cursor into each box — notice how many times the counter increases</p>
+  <div class="row">
+    <div class="col">
+      <div class="label">mouseover (noisy)</div>
+      <div id="over-box" class="parent">
+        <div class="child">child div</div>
+      </div>
+      <div id="over-count" class="counter over">0</div>
+    </div>
+    <div class="divider"></div>
+    <div class="col">
+      <div class="label">mouseenter (clean)</div>
+      <div id="enter-box" class="parent">
+        <div class="child">child div</div>
+      </div>
+      <div id="enter-count" class="counter enter">0</div>
+    </div>
+  </div>
+  <div id="log">Hover over either box and watch the counters</div>
+
+  <script>
+    const overBox = document.getElementById("over-box");
+    const enterBox = document.getElementById("enter-box");
+    const overCount = document.getElementById("over-count");
+    const enterCount = document.getElementById("enter-count");
+    const log = document.getElementById("log");
+
+    let overN = 0, enterN = 0;
+
+    overBox.addEventListener("mouseover", function() {
+      overN++;
+      overCount.textContent = overN;
+      log.innerHTML = " <b>mouseover</b> fired " + overN + " times<br>(fires again when entering child too)";
+    });
+
+    overBox.addEventListener("mouseout", function() {
+      overBox.classList.remove("active");
+    });
+
+    enterBox.addEventListener("mouseenter", function() {
+      enterN++;
+      enterCount.textContent = enterN;
+      log.innerHTML = " <b>mouseenter</b> fired " + enterN + " times<br>(ignores child — only fires when entering parent)";
+      enterBox.classList.add("active");
+    });
+
+    enterBox.addEventListener("mouseleave", function() {
+      enterBox.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

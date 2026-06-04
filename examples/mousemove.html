@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>mousemove event</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #0f0f0f; color: #fff; height: 100vh; overflow: hidden; cursor: none; }
+    #canvas { width: 100vw; height: 100vh; position: relative; }
+    #cursor { width: 12px; height: 12px; background: #fff; border-radius: 50%; position: fixed; pointer-events: none; transform: translate(-50%, -50%); transition: width 0.1s, height 0.1s; }
+    #coords { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 13px; color: #555; letter-spacing: 2px; }
+    h2 { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); color: #333; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+    .trail { position: fixed; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); }
+  </style>
+</head>
+<body>
+  <h2>mousemove event</h2>
+  <div id="cursor"></div>
+  <div id="coords">Move your mouse</div>
+
+  <script>
+    const cursor = document.getElementById("cursor");
+    const coords = document.getElementById("coords");
+    const trails = [];
+    const maxTrails = 20;
+
+    // create trail dots
+    for (let i = 0; i < maxTrails; i++) {
+      const dot = document.createElement("div");
+      dot.className = "trail";
+      const size = 10 - i * 0.4;
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.background = `rgba(255,255,255,${0.6 - i * 0.03})`;
+      document.body.appendChild(dot);
+      trails.push({ el: dot, x: 0, y: 0 });
+    }
+
+    let mouseX = 0, mouseY = 0;
+
+    document.addEventListener("mousemove", function(event) {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+
+      cursor.style.left = mouseX + "px";
+      cursor.style.top = mouseY + "px";
+      coords.textContent = "X: " + mouseX + "   Y: " + mouseY;
+    });
+
+    // animate trail following mouse
+    function animate() {
+      let x = mouseX, y = mouseY;
+      trails.forEach((trail, i) => {
+        trail.x += (x - trail.x) * 0.3;
+        trail.y += (y - trail.y) * 0.3;
+        trail.el.style.left = trail.x + "px";
+        trail.el.style.top = trail.y + "px";
+        x = trail.x;
+        y = trail.y;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<button id="btn">Hold Me</button>
+
+<script>
+  btn.addEventListener("mousedown", function() {
+    btn.textContent = "Holding...";
+  });
+
+  btn.addEventListener("mouseup", function() {
+    btn.textContent = "Released!";
+  });
+</script>
